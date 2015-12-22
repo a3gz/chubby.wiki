@@ -1,4 +1,4 @@
-# Chubby
+#Chubby
 Adding some fat to [Slim Framework](https://github.com/slimphp/Slim).
 
 Chubby is a wrapper for Slim Framework that proposes a way to organize the code. The main goals are:
@@ -7,29 +7,4 @@ Chubby is a wrapper for Slim Framework that proposes a way to organize the code.
 
 * **Modules**. The source files are organized as a set of semi-self-contained modules. Each module contains its own controllers, models, views, client-side controllers and specific assets as well as middleware and any other source of callables.
 
-A minimal application's tree structure would look something like this: 
-
-    private_html
-        MyChubbyApp
-            Modules
-                Main
-                    MainModule.php
-                    Controllers
-                    Models
-                    Themes
-                        Assets
-                        Views
-                    ...
-                Blog
-                    BlogModule.php
-                    Controllers
-                    Models
-                    Themes
-                        Assets
-                        Views
-                    ...
-  
-The module `Main` is a required special module. It is in this module where the instance of Slim is created and initialized. 
-
-**A note about source location**
-In the tree structure shown above the root directory is `private_html` instead of `public_html`. This is so because I personally prefer to locate all my source code outside the `public_html` directory, but this is not a requirement.
+* **Built-in template system**. A template system that favors reusable views is proposed to produce HTML pages. Check the [Template System](https://github.com/a3gz/chubby/wiki/Template-system) page to know more about it.
