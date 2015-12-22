@@ -27,18 +27,14 @@ When `Chubby\App:run()` is invoked the modules are scanned and added to an array
 
 The `Main` module is the only one that will always have the highest priority; which is zero; and it is the only one allowed to have that priority. Other modules may declare themselves as having priority zero but they will be automatically forced to priority one instead.
 
-**Get ready, Slim is about to make its entrance!**
+During the loading process, modules have an opportunity to inject dependencies into the container that will ultimately be passed to `Slim\App`'s constructor. 
+After all modules have been processed, the slim instance is created:
 
-When all the modules have been instantiated and sorted by priority, they are initialized one by one. The first one will be -of course- `Main`.
+    $this->slim = new \Slim\App( $container );
 
-The `Main` module, and only that one, must implement the method `newSlim()`. It's in this method where we create and initialize the instance of `Slim\App`. Below is a minimal implementation: 
+Again: when this occurs, the `$container` variable has an instance of `Slim\Container` that has been populated by the modules. 
 
-    public function newSlim()
-    {
-        return new \Slim\App();
-    }
-
-Here we would initialize Slim as we would normally do. We can pass in settings and manipulate the object as needed before we return it. Once returned to our Chubby application, we will always have it at reach via `Chubby\App::getSlim()`. 
+Having the Slim application object available the modules are initialized one by one, this time in order of priority. The first one will be -of course- `Main`.
 
 The last thing that `Chubby\App:run()` does before returning is running the Slim application: 
 
@@ -111,6 +107,14 @@ Chubby can't provide a wrapper for that `add()` method since that happens inside
         ->add( $this->resolveCallable('Controllers\\HomeController:middle') );
 
 As a matter of fact, that is the method used by the wrappers to convert the short mode `Controllers\HomeController:get` to the fully qualified form that Slim is capable to understand. 
+
+
+Before all this though, each module has an opportunity to inject settings or services into the container that will ultimately be passed to the Slim application's constructor. We do in the module's `Chubby\Module:onLoad()` method like this: 
+
+    public function onLoad( \Slim\Container $container )
+    {
+        $container['var'] = 'value';
+    }
 
 
 -- THIS IS WORK IN PROGRESS --
