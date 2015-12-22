@@ -44,4 +44,4 @@ And then in the controller:
         ->importView('home as content')
         ->importView('hello'); 
 
-We are reusing the `hello.php` view. Since we are not importing portions of the template here, these views can fit any container.
+We are reusing the `hello.php` view. Since we are not importing portions of the template in any of the views, we are able to reuse them anywhere.  
