@@ -67,7 +67,7 @@ This is called the module's class and it must extend `Chubby\Module`. During mod
 
 
 Although the above code is correct and works, Chubby proposes to leave closures aside and move the controller logic to controller classes. 
-Since this is no very well documented, you may not know that Slim allows for an alternative form of passing a callable to the router as a string having the form `Class:method`. 
+Since this is not very well documented, you may not know that Slim allows for an alternative form of passing a callable to the router as a string having the form `Class:method`. 
 Chubby proposes to locate all our controllers under the directory `APP_PATH/Modules/TheModule/Controllers`. For instance, to attend the home route above we could do:
 
     // Using the slim object.
