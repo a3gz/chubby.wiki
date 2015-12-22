@@ -53,8 +53,9 @@ A Chubby module is a set of files consistently organized into a predefined direc
 
 Inside the module's root directory there must exist at least one file, named as the module and having the `Module` suffix, as so: 
 
-    Main
-        MainModule.php
+    Modules
+        Main
+            MainModule.php
 
 This is called the module's class and it must extend `Chubby\Module`. During module initialization in `Chubby\App:run()` the `Chubby\Module:init()` method is called for each module. We must implement that method and create there our Slim routes:
 
@@ -104,10 +105,10 @@ Chubby can go this far because it is possible to provide the wrappers mentioned 
     $this->get( '/', '\\Controllers\\HomeController:get')
         ->add( '\\MyChubbyApp\\Modules\\Main\\Controllers\\HomeController:middle' );
 
-Chubby can't provide a wrapper for that `add()` method since that happens inside Slim's core code. However, we could avoid having to type the fully qualified namespace using `Chubby\Module:getFullyQualifiedCallable()`: 
+Chubby can't provide a wrapper for that `add()` method since that happens inside Slim's core code. However, we could avoid having to type the fully qualified namespace using `Chubby\Module:resolveCallable()`: 
 
     $this->get( '/', '\\Controllers\\HomeController:get')
-        ->add( $this->getFullyQualifiedCallable('Controllers\\HomeController:middle') );
+        ->add( $this->resolveCallable('Controllers\\HomeController:middle') );
 
 As a matter of fact, that is the method used by the wrappers to convert the short mode `Controllers\HomeController:get` to the fully qualified form that Slim is capable to understand. 
 
