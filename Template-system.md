@@ -1,0 +1,1 @@
+The template system proposed by Chubby favors reusable views. 
