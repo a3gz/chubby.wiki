@@ -4,7 +4,6 @@ In this context we would have a template file that would look something like thi
 
     <html>
         <head>
-            <?php echo $this->styles(); ?>
         </head>
 
         <body>
@@ -19,8 +18,6 @@ In this context we would have a template file that would look something like thi
             <footer>
                 <?php $this->render('footer'); ?>
             </footer>
-
-            <?php echo $this->scripts(); ?>
         </body>
     </html>
 
