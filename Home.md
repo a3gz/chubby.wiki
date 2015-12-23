@@ -7,4 +7,4 @@ Chubby is a wrapper for Slim Framework that proposes a way to organize the code.
 
 * **Modules**. The source files are organized as a set of semi-self-contained modules. Each module contains its own controllers, models, views, client-side controllers and specific assets as well as middleware and any other source of callables.
 
-* **Built-in template system**. A template system that favors reusable views is proposed to produce HTML pages. Check the [Template System](https://github.com/a3gz/chubby/wiki/Template-system) page to know more about it.
+* **Built-in template system**. In this context a *template system* is how we assemble a Web page. This has nothing to do with template engines like twig or smarty. A Chubby template is a php file that defines the HTML container where the views are injected. Check the [Template System](https://github.com/a3gz/chubby/wiki/Template-system) page to know more about this.
