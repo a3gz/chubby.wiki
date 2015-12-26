@@ -1,13 +1,92 @@
 Chubby proposes to organize the source code files of a Slim application into semi self-contained modules. A typical Chubby module would display a tree structure similar to this:
 
-    ModuleName
+    ModuleName/
         ModuleNameModule.php
-        Controllers
-        Themes
-            Default
-                Views
-            OtherTheme
+        Controllers/
+        Themes/
+            Default/
+                Views/
+            OtherTheme/
 
+
+During module initialization in `Chubby\App::run()` the `Chubby\Module::init()` method is called for each module. We must implement that method and create there our Slim routes:
+
+```php
+    // Using the slim object.
+    $slim = $this->app->getSlim();
+    $slim->get( '/', function( $request, $resposne) {
+        // do stuff
+        return $response
+    });
+```
+
+Although the above code is correct and works, Chubby proposes to leave closures aside and move the controller logic to controller classes. 
+Since this very briefly documented, you may have overlooked that Slim allows for an alternative form of passing a callable to the router as a string having the form `Class:method`. 
+Chubby proposes to locate all our controllers under the directory `APP_PATH/Modules/TheModule/Controllers`. For instance, to attend the home route above we could do:
+
+```php
+    // Using the slim object.
+    $slim = $this->app->getSlim();
+    $slim->get( '/', '\\ChubbyApp\\Modules\\Main\\Controllers\\HomeController:get');
+```
+
+Our application's tree structure would therefore look like this so far
+
+    my-app-root/
+        Modules/
+            Main/
+                MainModule.php
+                Controllers/
+                    HomeController.php
+
+
+And then inside `HomeController.php`
+
+```php
+    public function get( ServerRequestInterface $request, ResponseInterface $response )
+    {
+        $body = $response->getBody();
+        $body->write( "Hello Chubby World!" );
+        return $response->withBody( $body );
+    } 
+```
+
+Chubby also provides a few wrapper methods inside `Chubby\Module` that allow for more compact syntax, so the route above could also be defined as this: 
+
+```php
+    $this->get( '/', '\\Controllers\\HomeController:get');
+```
+
+Note that in this case we are not using the Slim object but a module's method `$this->get()`. There are wrappers for `get()`, `post()`, `put()`, `delete()`, `patch()`, `options()`, `any()` and `group()`. 
+
+Chubby can go this far because it is possible to provide the wrappers mentioned above without touching Slim's core. However, that is as far as it can go, for instance: **imagine that we wanted to add a route middleware**: 
+
+```php
+    $this->get( '/', '\\Controllers\\HomeController:get')
+        ->add( '\\ChubbyApp\\Modules\\Main\\Controllers\\HomeController:middle' );
+```
+
+Chubby can't provide a wrapper for that `add()` method since that happens inside Slim's core code. However, we could avoid having to type the fully qualified namespace using `Chubby\Module::resolveCallable()`: 
+
+```php
+    $this->get( '/', '\\Controllers\\HomeController:get')
+        ->add( $this->resolveCallable('Controllers\\HomeController:middle') );
+```
+
+As a matter of fact, that is the method used by the wrappers to convert the short mode `Controllers\HomeController:get` to the fully qualified form that Slim is capable to understand. 
+
+
+Before all this though, each module has an opportunity to inject settings or services into the container that will ultimately be passed to the Slim application's constructor. We do in the module's `Chubby\Module::onLoad()` method like this: 
+
+```php
+    public function onLoad( \Slim\Container $container )
+    {
+        $container['var'] = 'value';
+    }
+```
+
+
+## Using modules  
 There are two possible ways to bring modules into a Chubby application: 
 
 * **APP_PATH/Modules**. A Chubby application is expected to have a `Modules` directory where all the application specific modules reside. These modules aren't supposed to be distributed independently as Composer packages and usually contain business specific logic related to one specific application. 
