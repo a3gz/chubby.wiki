@@ -41,7 +41,7 @@ The last thing that `Chubby\App::run()` does before returning is running the Sli
     $this->slim->run();
 
 
-###Know more  
+### Modules
 
-Check the other pages in this wiki for specific information.
+Information about modules has been moved to its own page: [Modules](https://github.com/a3gz/chubby/wiki/Modules).
 
