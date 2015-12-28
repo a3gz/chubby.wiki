@@ -101,6 +101,20 @@ It is important to note here that Chubby requires that we provide PSR-4 auto-loa
 
 Modules distributed as Composer packages **are required to have a namespace prefixed by** `Chubby\Modules\`. For example, the Chubby Assets module's namespace is: `Chubby\Modules\Assets`.
 
+**A very important thing to note here** is that Chubby modules to be distributed as Composer packages **must** necessarily comply with the following constraint: 
+
+**Autoload information must be specified using a restricted form of PSR-4 syntax:**
+
+    "autoload": {
+        "psr-4": {
+            "Chubby\\Modules\\ModuleName\\": "ModuleName"
+        }
+    }
+
+Note that the namespace must include the module's name **AND** the module's source files must be under a directory named as the module itself. 
+
+*I'm aware that this is kind of forced by I wasn't able to make things work if the directory isn't named as the module.*
+
 
 ## Views
 The views used by a module (if any) must be located under `ModuleName\Themes\Default\Views`. Since we can't know in advance which themes a consumer application will have, we must rely on the fact that Chubby requires the existence of a `Default` theme. 
