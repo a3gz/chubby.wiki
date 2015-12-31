@@ -58,17 +58,8 @@ We are reusing the `hello.php` view. Since we are not importing portions of the 
 
 
 **Where does the `$this->template` variable come from?**  
-Lets remember that -as in plain Slim- from the route's closure we can access Slim's DI services implicitly as `$this->serviceName`. Although Chubby discourages closures in favor of controller methods, it tries its best to provide the same functionality so, from withing a controller we can also access Slim's DI implicitly, and that's what we're doing here.  
+Lets remember that -as in plain Slim- from the route's closure we can access Slim's DI services implicitly as `$this->serviceName`. Although Chubby discourages closures in favor of controller methods to handle routes, it tries its best to provide the same functionality so, from withing a controller we can also access Slim's DI implicitly, and that's what we're doing here.  
 
-Where was this injected? As per Chubby proposal, it was very likely to be injected in `MainModule::onLoad()` method:
-
-```php
-    // Modules/Main/MainModule.php
-    public function onLoad( \Slim\Container $container )
-    {
-        $container['template'] = new \Chubby\Template();
-    }
-```
 
 ## Placeholders   
 Template placeholders are a way to put in the rendered page, content created in the views. 
