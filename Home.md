@@ -9,4 +9,4 @@ Chubby is a wrapper for Slim Framework that proposes a way to organize the code.
 
 * **Built-in template system**. In this context a *template system* is how we assemble a Web page. This has nothing to do with template engines like twig or smarty. A Chubby template is a php file that defines the HTML container where the views are injected. Check the [Template System](https://github.com/a3gz/chubby/wiki/Template-system) page to know more about this.
 
-* **Built-in localization**. Not every Web site needs to support many languages, but when you live in a bilingual country you become very aware of the value of a simple, ready-to-go localization system that is SEO-aware. Chubby proposes a system for adding localization seamlessly into any application. 
+* **Localization**. Not every Web site needs to support many languages, but when you live in a bilingual country you become very aware of the value of a simple, ready-to-go localization system that is SEO-aware. Chubby proposes a system for adding localization seamlessly into any application (Distributed as a separate package).
