@@ -99,8 +99,8 @@ When we distribute Chubby modules as composer packages, the module loader (`Chub
 
 It is important to note here that Chubby requires that we provide PSR-4 auto-loading information in the module's `composer.json`. This is so because Chubby will use the Composer's `vendor/composer/autoload_psr4.php` map file to search for modules.
 
-Modules distributed as Composer packages **are required to have a namespace prefixed by** `Chubby\Modules\`. For example, the Chubby Assets module's namespace is: `Chubby\Modules\A3g\Assets`.  
-We can add anything after the required prefix or nothing at all. It is recommended to use some unique sub-path to prevent collisions. As in the namespace above, the `A3g` will ensure that this package can coexists with another module called `Assets`.
+Modules distributed as Composer packages **are required to have a namespace prefixed by** `Chubby\Modules\`. For example, the Chubby Assets module's namespace is: `Chubby\Modules\A3gZ\Assets`.  
+We can add anything after the required prefix or nothing at all. It is recommended to use some unique sub-path to prevent collisions. As in the namespace above, the `A3gZ` will ensure that this package can coexists with another module called `Assets` from another vendor.
 
 We can ship as many modules as we want in one single package. The package's source directory will be treated exactly the same way as Chubby's `Modules/` directory. 
 Take a look at the directory structure of `a3gz/chubby-assets`:
@@ -113,20 +113,23 @@ Take a look at the directory structure of `a3gz/chubby-assets`:
                 Controllers/
                     AssetController.php
 
-Then `composer.json` has the following autoloading information: 
+Then `composer.json` has the following auto-loading information: 
 
 ```json
     "autoload": {
         "psr-4": {
-            "Chubby\\Modules\\A3g\\": "src"
+            "Chubby\\Modules\\A3gZ\\Assets\\": "src/Assets"
         }
     }
 
-In this case, `.../src/` is scanned the same as `MyChubbyApp/Modules/` in search for modules.
+In this case, `.../src/` is scanned the same as `ChubbyApp/Modules/` in search for modules.
+
+Note that the psr-4 auto-load information is going to target Composer for auto-loading purposes and Chubby's package loader for module loading.   
+Chubby's package loader will ignore the `Assets` suffix in the namespace and the path, but Composer won't; so it is essential to always use the form explained here. 
 
 
 ## Views
 The views used by a module (if any) must be located under `ModuleName\Themes\Default\Views`. Since we can't know in advance which themes a consumer application will have, we must rely on the fact that Chubby requires the existence of a `Default` theme. 
 
 ## Assets
-Module specific assets must also reside under `ModuleName\Themes\Default`. Beyond that we are free to organize them as we wish: `...\Default\Assets\css` or just `...\Default\css`. 
+Module specific assets must also reside under `ModuleName\Themes\Default`. Beyond that, we are free to organize them as we wish: `...\Default\Assets\css` or just `...\Default\css`. 
