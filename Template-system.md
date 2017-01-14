@@ -73,7 +73,7 @@ The first thing to do is to decide where in the page we might need to inject con
         </head>
         <body>
             <!-- my content -->
-            <chubby-scripts>
+            <chubby-scripts/>
         </body>
     </html>
 ```
