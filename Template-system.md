@@ -69,7 +69,7 @@ The first thing to do is to decide where in the page we might need to inject con
 ```html
     <html>
         <head>
-            <chubby-styles>
+            <chubby-styles/>
         </head>
         <body>
             <!-- my content -->
@@ -104,7 +104,7 @@ Imagine that we have a Web site where many elements appear only in the home page
     </chubby-scripts>
 ```
 
-Now, when the home page is rendered, whatever content is inside the `<chubby-styles></chubby-styles>` block will be located in the page where the `<chubby-styles>` placeholder is. The same logic applies for the `<chubby-scripts>` placeholder. 
+Now, when the home page is rendered, whatever content is inside the `<chubby-styles></chubby-styles>` block will be located in the page where the `<chubby-styles/>` placeholder is. The same logic applies for the `<chubby-scripts/>` placeholder. 
 
 #### Custom placeholders
 The two placeholders mentioned above are available out of the box; but we can add any placeholder we want via the `Chubby\Template::registerPlaceholder()`. This method accepts the placeholder's name, and makes Chubby's view parser aware of it. Everything said about the two built-in placeholders applies to custom ones. 
