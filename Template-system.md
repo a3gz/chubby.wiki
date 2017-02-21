@@ -58,7 +58,7 @@ We are reusing the `hello.php` view. Since we are not importing portions of the 
 
 
 **Where does the `$this->template` variable come from?**  
-Lets remember that -as in plain Slim- from the route's closure we can access Slim's DI services implicitly as `$this->serviceName`. Although Chubby discourages closures in favor of controller methods to handle routes, it tries its best to provide the same functionality so, from withing a controller we can also access Slim's DI implicitly, and that's what we're doing here.  
+Lets remember that -as in plain Slim- from the route's closure we can access Slim's DI services implicitly as `$this->serviceName`. Although Chubby discourages closures in favor of controller methods to handle routes, it tries its best to provide the same functionality so, from within a controller we can also access Slim's DI implicitly, and that's what we're doing here.  
 
 
 ## Placeholders   
